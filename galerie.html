@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie — Maison Daks, Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:'EB Garamond','Georgia',serif;background:#0d0d0d;color:#f5f0e8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:28px 48px;background:transparent;transition:background .4s ease,padding .3s ease}
+    .nav.scrolled{background:rgba(13,13,13,.95);padding:16px 48px;backdrop-filter:blur(12px)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#c9a96e}
+    .nav-links{display:flex;gap:36px;list-style:none}
+    .nav-links a{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#f5f0e8;transition:color .3s ease}
+    .nav-links a:hover{color:#c9a96e}
+
+    .page-header{position:relative;height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .page-header-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80') center/cover no-repeat;filter:brightness(.25)}
+    .page-header-content{position:relative;z-index:2}
+    .page-header-label{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:#c9a96e;margin-bottom:16px}
+    .page-header-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:400;color:#f5f0e8}
+
+    /* Gallery Intro */
+    .gallery-intro{text-align:center;padding:48px;background:#f5f0e8}
+    .gallery-intro p{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:#4a3a2a;max-width:550px;margin:0 auto}
+
+    /* Filter Tabs */
+    .gallery-filters{display:flex;justify-content:center;gap:32px;padding:48px 24px;background:#0d0d0d}
+    .filter-btn{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.4);background:none;border:none;cursor:pointer;padding:8px 0;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+    .filter-btn.active,.filter-btn:hover{color:#c9a96e;border-color:#c9a96e}
+
+    /* Masonry Grid */
+    .gallery-body{padding:0 24px 96px;max-width:1300px;margin:0 auto}
+    .gallery-grid{column-count:3;column-gap:12px}
+    .gallery-item{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;cursor:pointer}
+    .gallery-item img{width:100%;display:block;transition:transform .6s ease,filter .4s ease}
+    .gallery-item:hover img{transform:scale(1.03);filter:brightness(.7)}
+    .gallery-item-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:24px;opacity:0;transition:opacity .4s ease;background:linear-gradient(to top,rgba(13,13,13,.9) 0%,transparent 60%)}
+    .gallery-item:hover .gallery-item-overlay{opacity:1}
+    .gallery-item-caption{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:rgba(245,240,232,.8);font-style:italic}
+    .gallery-item-caption span{display:block;font-family:'EB Garamond',serif;font-size:.75rem;font-style:normal;color:rgba(201,169,110,.6);margin-top:4px;text-transform:uppercase;letter-spacing:.15em}
+
+    /* Lightbox */
+    .lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(13,13,13,.96);align-items:center;justify-content:center;cursor:zoom-out}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:85vw;max-height:85vh;object-fit:contain;border-radius:2px;border:1px solid rgba(201,169,110,.15)}
+    .lightbox-close{position:absolute;top:24px;right:32px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#f5f0e8;background:none;border:none;cursor:pointer;transition:color .3s ease}
+    .lightbox-close:hover{color:#c9a96e}
+
+    /* Footer */
+    .footer{background:#0d0d0d;border-top:1px solid rgba(201,169,110,.25);padding:72px 48px 48px}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;max-width:1100px;margin:0 auto}
+    .footer-col-title{font-family:'Cormorant Garamond',serif;font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#c9a96e;margin-bottom:24px}
+    .footer-address{font-family:'EB Garamond',serif;font-size:1rem;line-height:1.75;color:rgba(245,240,232,.6);font-style:italic}
+    .footer-hours p{font-family:'EB Garamond',serif;font-size:.95rem;line-height:2;color:rgba(245,240,232,.6)}
+    .footer-hours .closed-line{color:rgba(245,240,232,.35)}
+    .footer-contact-line{font-family:'EB Garamond',serif;font-size:1rem;line-height:1.8;color:rgba(245,240,232,.6);font-style:italic}
+    .footer-contact-line a{color:#c9a96e;transition:color .3s ease}
+    .footer-contact-line a:hover{color:#d4b97e}
+    .footer-bottom{text-align:center;margin-top:56px;padding-top:32px;border-top:1px solid rgba(201,169,110,.1)}
+    .footer-bottom p{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.25)}
+
+    @media(max-width:992px){.gallery-grid{column-count:2}.footer-grid{grid-template-columns:1fr;text-align:center}}
+    @media(max-width:600px){.nav{padding:14px 20px}.nav-links{display:none}.gallery-grid{column-count:1}.page-header{height:40vh}.gallery-filters{gap:16px}}
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <a href="index.html" class="nav-logo">Maison Daks</a>
+  <ul class="nav-links">
+    <li><a href="menu.html">La Carte</a></li>
+    <li><a href="reserver.html">Reserver</a></li>
+    <li><a href="a-propos.html">A Propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content">
+    <p class="page-header-label">En Images</p>
+    <h1 class="page-header-title">Galerie</h1>
+  </div>
+</div>
+
+<div class="gallery-intro">
+  <p>Un apercu de l'univers Maison Daks — de la cuisine a la salle, de l'assiette au verre.</p>
+</div>
+
+<div class="gallery-filters">
+  <button class="filter-btn active" data-filter="all">Tout</button>
+  <button class="filter-btn" data-filter="plats">Plats</button>
+  <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+  <button class="filter-btn" data-filter="cuisine">Cuisine</button>
+</div>
+
+<div class="gallery-body">
+  <div class="gallery-grid" id="galleryGrid">
+
+    <div class="gallery-item" data-category="ambiance">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant ambiance">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">La Salle a Manger<span>Ambiance</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="plats">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d2c7?w=800&q=80" alt="Plat gastronomique">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Le Dessert Signature<span>Plats</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="cuisine">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="En cuisine">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">La Brigade en Action<span>Cuisine</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="plats">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Viande grilllee">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">La Cuisson Parfaite<span>Plats</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="ambiance">
+      <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&q=80" alt="Salle du restaurant">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Elegance et Lumiere<span>Ambiance</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="plats">
+      <img src="https://images.unsplash.com/photo-1482275548304-a58859dc31b7?w=600&q=80" alt="Detail de plat">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">L'Art du Dressage<span>Plats</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="cuisine">
+      <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=800&q=80" alt="Preparation">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Rien que la Precision<span>Cuisine</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="ambiance">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Bar du restaurant">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Le Bar a Cocktails<span>Ambiance</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="plats">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Presentation">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Saveurs d'Automne<span>Plats</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="ambiance">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Salle principale">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Un Soir d'Exception<span>Ambiance</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="cuisine">
+      <img src="https://images.unsplash.com/photo-1490818387583-0baba2e50069?w=600&q=80" alt="Ingredients">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">Produits Frais du Marché<span>Cuisine</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-category="plats">
+      <img src="https://images.unsplash.com/photo-1511910849309-0dffb8785146?w=600&q=80" alt="Entree">
+      <div class="gallery-item-overlay"><div class="gallery-item-caption">L'Entree en Scene<span>Plats</span></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <p class="footer-col-title">Adresse</p>
+      <p class="footer-address">2, Rue du Faubourg Saint-Honore<br>75008 Paris, France</p>
+    </div>
+    <div class="footer-col footer-hours">
+      <p class="footer-col-title">Horaires</p>
+      <p>Dejeuner : 12h00 &ndash; 14h00</p>
+      <p>Diner : 19h00 &ndash; 23h00</p>
+      <p class="closed-line">Ferme le dimanche et le lundi</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Reservations</p>
+      <p class="footer-contact-line"><a href="tel:+33145001234">+33 1 45 00 12 34</a></p>
+      <br>
+      <p class="footer-contact-line"><a href="mailto:contact@maisondaks.paris">contact@maisondaks.paris</a></p>
+      <br>
+      <p class="footer-contact-line" style="margin-top:8px"><a href="https://instagram.com/" target="_blank">@maisondaks</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2024 Maison Daks &mdash; Tous droits reserves</p></div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80)});
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const filter=this.dataset.filter;
+    document.querySelectorAll('.gallery-item').forEach(item=>{
+      item.style.display=(filter==='all'||item.dataset.category===filter)?'block':'none';
+    });
+  });
+});
+
+// Lightbox
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.gallery-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    lightboxImg.src=this.querySelector('img').src;
+    lightbox.classList.add('open');
+  });
+});
+lightbox.addEventListener('click',()=>lightbox.classList.remove('open'));
+</script>
+</body>
+</html>

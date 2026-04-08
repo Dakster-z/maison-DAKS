@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Daks — Restaurant Gastronomique, Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* ╀ Reset & Base ╀ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'EB Garamond', 'Georgia', serif;
+      background: #0d0d0d;
+      color: #f5f0e8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ╀ Animations ╀ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ╀ Gold dividers ╀ */
+    .gold-divider {
+      width: 50px;
+      height: 1px;
+      background: #c9a96e;
+      opacity: 0.4;
+    }
+
+    /* ╀ Navigation ╀ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      background: transparent;
+      transition: background 0.4s ease, padding 0.3s ease;
+    }
+    .nav.scrolled {
+      background: rgba(13,13,13,0.95);
+      padding: 16px 48px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c9a96e;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f5f0e8;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0;
+      height: 1px;
+      background: #c9a96e;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: #c9a96e; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ╀ Hero ╀ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover no-repeat;
+      filter: brightness(0.25);
+      transform: scale(1.08);
+      animation: heroZoom 20s ease-in-out alternate infinite;
+    }
+    @keyframes heroZoom {
+      0% { transform: scale(1.08); }
+      100% { transform: scale(1.14); }
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #f5f0e8;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: rgba(245,240,232,0.55);
+      margin-top: 8px;
+    }
+    .hero-cta {
+      display: inline-block;
+      margin-top: 48px;
+      padding: 16px 46px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      border: 1px solid #c9a96e;
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+    .hero-cta:hover { background: #c9a96e; color: #0d0d0d; }
+
+    /* ╀ Philosophy ╀ */
+    .philosophy {
+      background: #f5f0e8;
+      color: #1a1410;
+      padding: 140px 24px;
+      text-align: center;
+    }
+    .philosophy-inner { max-width: 680px; margin: 0 auto; }
+    .philosophy-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #a8884d;
+      margin-bottom: 48px;
+    }
+    .philosophy-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      color: #2e2620;
+    }
+    .philosophy-text em { font-style: italic; color: #a8884d; }
+    .philosophy-divider {
+      width: 40px; height: 1px; background: #c9a96e;
+      margin: 40px auto 0; opacity: 0.6;
+    }
+    .philosophy-signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 16px;
+      color: #a8884d;
+    }
+
+    /* ╀ Featured In Press Banner ╀ */
+    .press-band {
+      background: #1a1410;
+      padding: 64px 48px;
+      text-align: center;
+      border-top: 1px solid rgba(201,169,110,0.12);
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+    .press-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.4);
+      margin-bottom: 36px;
+    }
+    .press-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+    .press-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.25);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    .press-logo:hover { color: #c9a96e; }
+
+    /* ╀ Menu ╀ */
+    .menu-section { padding: 0; background: #0d0d0d; }
+    .menu-header { padding: 120px 48px 72px; text-align: center; }
+    .menu-header-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #a8884d;
+      margin-bottom: 20px;
+    }
+    .menu-header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: #f5f0e8;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      min-height: 75vh;
+    }
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .menu-card-bg {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: transform 0.7s ease;
+    }
+    .menu-card:hover .menu-card-bg { transform: scale(1.06); }
+    .mc-1 .menu-card-bg { background-image: url('https://images.unsplash.com/photo-1511910849309-0dffb8785146?w=800&q=80'); }
+    .mc-2 .menu-card-bg { background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80'); }
+    .mc-3 .menu-card-bg { background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d2c7?w=800&q=80'); }
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,8,6,0.92) 0%, rgba(10,8,6,0.4) 50%, transparent 100%);
+    }
+    .menu-card-content { position: relative; z-index: 2; padding: 48px 40px; }
+    .menu-card-dish {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #f5f0e8;
+      margin-bottom: 4px;
+    }
+    .menu-card-origin {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #c9a96e;
+      margin-bottom: 12px;
+    }
+    .menu-card-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(245,240,232,0.7);
+      max-width: 320px;
+    }
+    .menu-card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #c9a96e;
+      margin-top: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ╀ Dark Quote Band with Parallax ╀ */
+    .dark-band {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .dark-band-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80') center/cover no-repeat;
+      filter: brightness(0.2);
+    }
+    .dark-band-overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .dark-band-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.7;
+      color: #f5f0e8;
+    }
+    .dark-band-quote span { color: #c9a96e; }
+    .dark-band-attr {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.5);
+      margin-top: 28px;
+    }
+
+    /* ╀ Reservation CTA ╀ */
+    .reserve-cta {
+      background: #1a1410;
+      padding: 120px 48px;
+      text-align: center;
+      border-top: 1px solid rgba(201,169,110,0.12);
+    }
+    .reserve-cta-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #a8884d;
+      margin-bottom: 20px;
+    }
+    .reserve-cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      color: #f5f0e8;
+      margin-bottom: 16px;
+    }
+    .reserve-cta-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,240,232,0.55);
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .reserve-cta-btn {
+      display: inline-block;
+      padding: 18px 56px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      background: #c9a96e;
+      border: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .reserve-cta-btn:hover { background: #d4b97e; transform: translateY(-2px); }
+
+    /* ╀ Footer ╀ */
+    .footer {
+      background: #0d0d0d;
+      border-top: 1px solid rgba(201,169,110,0.25);
+      padding: 72px 48px 48px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-col-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 24px;
+    }
+    .footer-address {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.6);
+      font-style: italic;
+    }
+    .footer-hours p {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      line-height: 2;
+      color: rgba(245,240,232,0.6);
+      margin: 0;
+    }
+    .footer-hours .closed-line { color: rgba(245,240,232,0.35); }
+    .footer-contact-line {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+      font-style: italic;
+      margin: 0;
+    }
+    .footer-contact-line a { color: #c9a96e; transition: color 0.3s ease; }
+    .footer-contact-line a:hover { color: #d4b97e; }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(201,169,110,0.1);
+    }
+    .footer-bottom p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.25);
+    }
+
+    /* ╀ Responsive ╀ */
+    @media (max-width: 992px) {
+      .nav { padding: 18px 28px; }
+      .nav.scrolled { padding: 14px 28px; }
+      .menu-grid { grid-template-columns: 1fr; min-height: auto; }
+      .menu-card { min-height: 450px; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .press-logos { gap: 36px; }
+    }
+    @media (max-width: 600px) {
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .philosophy { padding: 100px 28px; }
+      .philosophy-text { font-size: 1.2rem; }
+      .menu-header { padding: 80px 24px 48px; }
+      .menu-card-content { padding: 36px 28px; }
+      .dark-band-overlay { padding: 60px 24px; }
+      .reserve-cta { padding: 80px 24px; }
+      .footer { padding: 48px 28px 36px; }
+      .press-band { padding: 48px 28px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═ Navigation ═ -->
+  <nav class="nav" id="navbar">
+    <div class="nav-logo">Maison Daks</div>
+    <ul class="nav-links">
+      <li><a href="menu.html">La Carte</a></li>
+      <li><a href="reserver.html">Reserver</a></li>
+      <li><a href="a-propos.html">A Propos</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═ Hero ═ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Restaurant Gastronomique &mdash; Paris</p>
+      <h1 class="hero-title">Maison Daks</h1>
+      <p class="hero-subtitle">L&#8217;art de la cuisine francaise sublimé</p>
+      <a href="#reserver" class="hero-cta">Reserver une Table</a>
+    </div>
+  </section>
+
+  <!-- ═ Philosophy ═ -->
+  <section class="philosophy">
+    <div class="philosophy-inner reveal">
+      <p class="philosophy-label">Notre Philosophie</p>
+      <p class="philosophy-text">
+        Chaque plat raconte une histoire de terroir, de saisonnalite et de passion.
+        Au c&#8203;ur de Paris, <em>Maison Daks</em> invite a une experience gustative
+        ou l&#8217;elegance du geste rencontre la sincerite du gout.
+        Ici, la gastronomie n&#8217;est pas un art &mdash; c&#8217;est une promesse.
+      </p>
+      <div class="gold-divider" style="margin: 40px auto 0;"></div>
+      <p class="philosophy-signature">&mdash; Chef Daks</p>
+    </div>
+  </section>
+
+  <!-- ═ Featured In ═ -->
+  <div class="press-band">
+    <p class="press-label">Ils parlent de nous</p>
+    <div class="press-logos">
+      <span class="press-logo">Guide Michelin</span>
+      <span class="press-logo">Le Fooding</span>
+      <span class="press-logo">Gault &amp; Millau</span>
+      <span class="press-logo">Pudlo Paris</span>
+      <span class="press-logo">L&#8217;Officiel</span>
+    </div>
+  </div>
+
+  <!-- ═ Menu ═ -->
+  <section class="menu-section" id="menu-notre-carte">
+    <div class="menu-header reveal">
+      <p class="menu-header-label">A la decouverte des saveurs</p>
+      <h2 class="menu-header-title">Nos Plats Signatures</h2>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card mc-1 reveal reveal-delay-1">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-dish">Foie Gras de Canard</h3>
+          <p class="menu-card-origin">Sud-Ouest, terroir de Gascogne</p>
+          <p class="menu-card-desc">
+            Mi-cuit, chutney de figues noires et pain d&#8217;epices torrefie,
+            touche de fleur de sel du Guerande.
+          </p>
+          <p class="menu-card-price">&#8364; 38</p>
+        </div>
+      </div>
+
+      <div class="menu-card mc-2 reveal reveal-delay-2">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-dish">Filet de Boeuf Wagyu</h3>
+          <p class="menu-card-origin">Eleve A5, Kagoshima</p>
+          <p class="menu-card-desc">
+            Persille sublime, jus de viande au vin de Bordeaux,
+            puree truffee et legumes racines glaces.
+          </p>
+          <p class="menu-card-price">&#8364; 72</p>
+        </div>
+      </div>
+
+      <div class="menu-card mc-3 reveal reveal-delay-3">
+        <div class="menu-card-bg"></div>
+        <div class="menu-card-content">
+          <h3 class="menu-card-dish">Souffle au Grand Marnier</h3>
+          <p class="menu-card-origin">Classique parisien revisite</p>
+          <p class="menu-card-desc">
+            Aere, dore, servi avec sa creme anglaise a la vanille
+            de Madagascar. Le dessert signature de la Maison.
+          </p>
+          <p class="menu-card-price">&#8364; 22</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═ Dark Quote Band ═ -->
+  <div class="dark-band">
+    <div class="dark-band-bg"></div>
+    <div class="dark-band-overlay reveal">
+      <blockquote class="dark-band-quote">
+        <span>&ldquo;</span>La cuisine est un langage universel,<br>
+        chaque plat est une <span>lettre d&#8217;amour</span> adressee a celui qui goute.<span>&rdquo;</span>
+      </blockquote>
+      <p class="dark-band-attr">&mdash; Chef Daks, 2024</p>
+    </div>
+  </div>
+
+  <!-- ═ Reservation CTA ═ -->
+  <section class="reserve-cta" id="reserver">
+    <div class="reveal">
+      <p class="reserve-cta-label">Privilege</p>
+      <h2 class="reserve-cta-title">Votre Table Vous Attend</h2>
+      <p class="reserve-cta-text">
+        Laissez-vous transporter par une soiree d&#8217;exception,
+        ou chaque detail a ete pense pour vous.
+      </p>
+      <a href="tel:+33145001234" class="reserve-cta-btn">Appelez pour Reserver</a>
+    </div>
+  </section>
+
+  <!-- ═ Footer ═ -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <p class="footer-col-title">Adresse</p>
+        <p class="footer-address">
+          2, Rue du Faubourg Saint-Honore<br>
+          75008 Paris, France
+        </p>
+      </div>
+
+      <div class="footer-col footer-hours">
+        <p class="footer-col-title">Horaires</p>
+        <p>Dejeuner : 12h00 &ndash; 14h00</p>
+        <p>Diner : 19h00 &ndash; 23h00</p>
+        <p class="closed-line">Ferme le dimanche et le lundi</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Reservations</p>
+        <p class="footer-contact-line">
+          <a href="tel:+33145001234">+33 1 45 00 12 34</a>
+        </p>
+        <br>
+        <p class="footer-contact-line">
+          <a href="mailto:contact@maisondaks.paris">contact@maisondaks.paris</a>
+        </p>
+        <br>
+        <p class="footer-contact-line">
+          <a href="https://instagram.com/" target="_blank">@maisondaks</a>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 Maison Daks &mdash; Tous droits reserves</p>
+    </div>
+  </footer>
+
+  <!-- ═ Scripts ═ -->
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
