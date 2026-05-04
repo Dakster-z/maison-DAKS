@@ -59,6 +59,7 @@
       background: rgba(13,13,13,0.95);
       padding: 16px 48px;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .nav-logo {
       font-family: 'Playfair Display', serif;
@@ -105,7 +106,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover no-repeat;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&format=webp') center/cover no-repeat;
       filter: brightness(0.25);
       transform: scale(1.08);
       animation: heroZoom 20s ease-in-out alternate infinite;
@@ -636,7 +637,7 @@
         </p>
         <br>
         <p class="footer-contact-line">
-          <a href="https://instagram.com/" target="_blank">@maisondaks</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">@maisondaks</a>
         </p>
       </div>
 
@@ -668,9 +669,12 @@
     // Smooth scroll for nav links
     document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const href = link.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
   </script>
